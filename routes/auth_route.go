@@ -8,8 +8,9 @@ import (
 
 func Setup(app *fiber.App) {
 	api := app.Group("/user")
-	// api.Get("/get-user", func(c *fiber.Ctx) error {
-	// 	return c.SendString("hellow senin")
-	// })
+
 	api.Post("/register", controllers.Register)
+	api.Post("/login", controllers.Login)
+	api.Post("/get-user", controllers.User)
+	api.Post("/logout", controllers.Logout)
 }
